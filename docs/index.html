@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b67">
+  <title>GraspReasoner · AAAI 2027</title>
+  <meta name="description" content="GraspReasoner reinforces intent-to-target reasoning for 6-DoF grasping under implicit instructions. AAAI 2027 project page.">
+  <link rel="canonical" href="https://zjj7715.github.io/GraspReasoner/">
+  <meta property="og:title" content="GraspReasoner · AAAI 2027">
+  <meta property="og:description" content="From implicit user intent to the intended object and an executable grasp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zjj7715.github.io/GraspReasoner/">
+  <meta property="og:image" content="https://zjj7715.github.io/GraspReasoner/assets/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">G</span>GraspReasoner</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-nav">Sections</button>
+      <nav id="section-nav" aria-label="Sections">
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#dataset">Dataset</a><a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="paper-title">
+      <p class="venue">AAAI 2027 <span aria-hidden="true">·</span> Language-driven robotic grasping</p>
+      <h1 id="paper-title"><span class="project-name">GraspReasoner</span><span class="paper-title">Reinforcing Intent-to-Target Reasoning for<br class="wide-break"> 6-DoF Grasping under Implicit Instructions</span></h1>
+      <p class="authors">
+        <span>Junjie Zheng<sup>1,2</sup></span><span>Tiancheng Pan<sup>1,2</sup></span><span>Junnan Xu<sup>1,2</sup></span><span>Yixuan Lin<sup>1,2</sup></span><span>Shengjie Yang<sup>1,2</sup></span><span>Yan Li<sup>1,2,*</sup></span>
+      </p>
+      <div class="affiliations">
+        <p><sup>1</sup> College of Computer Science and Technology, Zhejiang University of Technology</p>
+        <p><sup>2</sup> Zhejiang Key Laboratory of Visual Information Intelligent Processing</p>
+        <p class="corresponding">Hangzhou, China <span aria-hidden="true">·</span> <sup>*</sup>Corresponding author: <a href="mailto:liyan19@zjut.edu.cn">Yan Li</a></p>
+      </div>
+      <div class="hero-actions" aria-label="Project resources">
+        <a class="button primary" id="paper-link" href="assets/GraspReasoner.pdf" target="_blank" rel="noopener">Read paper <span class="button-meta">PDF</span></a>
+        <a class="button" href="https://github.com/zjj7715/GraspReasoner" target="_blank" rel="noopener">GitHub</a>
+        <a class="button" href="#release">Code &amp; data status</a>
+        <a class="button" href="#citation">BibTeX</a>
+      </div>
+      <p class="hero-summary">From an implicit need to the intended object and an executable grasp.</p>
+    </section>
+
+    <section class="container overview" id="overview" aria-label="Overview">
+      <figure class="paper-figure hero-figure">
+        <button class="image-button" type="button" data-zoom="assets/teaser.png" data-caption="GraspReasoner overview: implicit intent, intent-to-target reasoning, privileged teacher guidance, and grasp prediction." aria-label="Enlarge the GraspReasoner overview">
+          <img src="assets/teaser.png" width="2200" height="612" alt="Overview of GraspReasoner, showing an implicit measurement request, intent-to-target reasoning, teacher–student guidance, and 6-DoF grasping." fetchpriority="high">
+          <span class="zoom-label">Enlarge</span>
+        </button>
+        <figcaption>GraspReasoner combines outcome-level rewards with dense process-level guidance to strengthen intent-to-target reasoning before grasp prediction.</figcaption>
+      </figure>
+    </section>
+
+    <section class="abstract-band" aria-labelledby="abstract-title">
+      <div class="container reading-width">
+        <p class="section-kicker">The problem</p>
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Implicit reasoning grasping is an important yet challenging task that requires a robot to infer the target object from the user's intent and execute the grasp. Existing methods leverage the contextual understanding capabilities of multimodal large language models (MLLMs) to help robots handle more flexible instructions, but complex user intentions still make it difficult to establish a reliable reasoning process. To address this issue, we propose GraspReasoner, a reinforcement learning framework that introduces process-level guidance into reasoning-to-grasp learning, thereby reinforcing intent-to-target reasoning before grasp prediction. GraspReasoner uses outcome-level rewards to select high-quality on-policy student reasoning trajectories, constructs a target-highlighted privileged teacher input to provide clearer target-object evidence, and aligns the student and teacher next-token distributions to provide dense guidance for intermediate intent-to-target reasoning. Furthermore, we introduce ImplicitGrasp-6D, the first real-scene dataset for 6-DoF grasping under common implicit user intents. Experimental results show that GraspReasoner delivers stronger grasping performance on ImplicitGrasp-6D and generalizes effectively to unseen categories; real-robot evaluations further confirm its practical feasibility.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><p class="section-kicker">How it works</p><h2 id="method-title">Learning to reason before grasping</h2><p class="section-lead">Outcome-level feedback anchors the task. A privileged teacher provides token-level guidance along the student's own reasoning trajectories.</p></div>
+      <figure class="paper-figure">
+        <button class="image-button" type="button" data-zoom="assets/method.png" data-caption="The reasoning-to-grasp architecture and the reinforced training pipeline with privileged on-policy self-distillation." aria-label="Enlarge the method diagram">
+          <img src="assets/method.png" alt="Method diagram showing the MLLM, scene and spatial-prompt encoders, grasp decoder, and privileged teacher–student training pipeline." loading="lazy" width="2100" height="901">
+          <span class="zoom-label">Enlarge</span>
+        </button>
+      </figure>
+      <div class="method-notes">
+        <div><h3>Infer the intended target</h3><p>The model interprets an implicit instruction and produces structured target information, connecting the user's intent to an object in the scene.</p></div>
+        <div><h3>Guide the reasoning process</h3><p>High-reward student rollouts receive token-level guidance from the same policy under a target-highlighted privileged visual condition.</p></div>
+        <div><h3>Predict the grasp</h3><p>The target prediction conditions the grasp branch. Privileged target masks are used during training and are not required at inference.</p></div>
+      </div>
+    </section>
+
+    <section class="results-band" id="results" aria-labelledby="results-title">
+      <div class="container section">
+        <div class="section-heading"><p class="section-kicker">Evaluation</p><h2 id="results-title">Reasoning and grasping performance</h2><p class="section-lead">Total results on ImplicitGrasp-6D, pooled across Functional Intent and Situational Need samples.</p></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark comparison; scroll horizontally on small screens">
+          <table class="results-table">
+            <caption>Comparison with GraspMolmo and the two GraspReasoner variants.</caption>
+            <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Seen target categories</th><th colspan="3" scope="colgroup">Unseen target categories</th></tr><tr><th scope="col">Inst. Acc. ↑</th><th scope="col">CR ↑</th><th scope="col">EMD ↓</th><th scope="col">Inst. Acc. ↑</th><th scope="col">CR ↑</th><th scope="col">EMD ↓</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GraspMolmo (7B)</th><td>73.61</td><td>47.14</td><td>1.91</td><td>58.50</td><td>32.14</td><td>1.97</td></tr>
+              <tr><th scope="row">GraspReasoner (2B)</th><td>73.39</td><td>53.80</td><td>1.55</td><td>62.34</td><td>39.08</td><td>1.76</td></tr>
+              <tr class="highlight-row"><th scope="row">GraspReasoner (8B)</th><td>76.29</td><td>55.66</td><td>1.51</td><td>65.72</td><td>44.22</td><td>1.68</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">Scroll horizontally to view all metrics.</p>
+        <p class="table-note">Instance Accuracy and Coverage Rate (CR) are percentages. Higher is better for Inst. Acc. and CR; lower is better for EMD. Unseen target categories are excluded from task-specific training.</p>
+        <figure class="paper-figure qualitative-figure">
+          <button class="image-button" type="button" data-zoom="assets/qualitative.png" data-caption="Qualitative comparisons for Functional Intent and Situational Need, including target reasoning and grasp predictions." aria-label="Enlarge the qualitative comparison">
+            <img src="assets/qualitative.png" alt="Qualitative comparisons between GraspReasoner, GraspMolmo, and training ablations on measurement and oral-cleaning instructions." loading="lazy" width="1500" height="1284">
+            <span class="zoom-label">Enlarge</span>
+          </button>
+          <figcaption>Implicit instructions require identifying the object that satisfies the user's need before selecting a grasp.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="robot-title">
+      <div class="section-heading"><p class="section-kicker">Real-robot evaluation</p><h2 id="robot-title">From reasoning to physical execution</h2><p class="section-lead">The 2B model is evaluated on 60 seen-category and 60 unseen-category scene configurations, with one attempt per method in each scene.</p></div>
+      <figure class="paper-figure"><img src="assets/robot.png" alt="Three real-robot demonstrations responding to implicit instructions about food, attaching papers, and measuring a board." loading="lazy" width="1800" height="775"><figcaption>A trial succeeds when the intended object is grasped and stably lifted.</figcaption></figure>
+      <div class="robot-outcome"><div><p class="result-number">75.8<span>%</span></p><h3>Overall real-robot success</h3><p>GraspReasoner achieves 80.0% on seen-category scenes and 71.7% on unseen-category scenes.</p></div><img src="assets/robot-results.png" alt="Success rates for SFT, without process loss, without outcome loss, and GraspReasoner: GraspReasoner leads with 80.0% seen, 71.7% unseen, and 75.8% overall." loading="lazy" width="1600" height="381"></div>
+    </section>
+
+    <section class="dataset-band" id="dataset" aria-labelledby="dataset-title">
+      <div class="container section">
+        <div class="section-heading"><p class="section-kicker">A benchmark for implicit instructions</p><h2 id="dataset-title">ImplicitGrasp-6D</h2><p class="section-lead">11,472 scene–target–instruction samples across 66 object categories, with two types of implicit intent.</p></div>
+        <div class="intent-types"><div><h3>Functional Intent</h3><p>The user states a goal without naming the target object.</p><blockquote>“I need to turn the pancake over safely.”</blockquote></div><div><h3>Situational Need</h3><p>The user describes a situation from which the action and target must be inferred.</p><blockquote>“The pancake is browning and may burn.”</blockquote></div></div>
+        <figure class="paper-figure"><img src="assets/annotation.png" alt="Dataset annotation pipeline: target grounding, explicit instruction drafting, scene and target context generation, implicit instructions, and human review." loading="lazy" width="2100" height="535"><figcaption>MLLM-generated drafts are independently reviewed by human annotators before inclusion.</figcaption></figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Dataset split counts">
+          <table class="dataset-table"><thead><tr><th scope="col">Split</th><th scope="col">Functional Intent</th><th scope="col">Situational Need</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Training</th><td>5,132</td><td>3,220</td><td>8,352</td></tr><tr><th scope="row">Seen test</th><td>572</td><td>360</td><td>932</td></tr><tr><th scope="row">Unseen test</th><td>1,336</td><td>852</td><td>2,188</td></tr><tr class="total-row"><th scope="row">All samples</th><td>7,040</td><td>4,432</td><td>11,472</td></tr></tbody></table>
+        </div>
+        <p class="table-hint">Scroll horizontally to view the full split table.</p>
+        <p class="table-note">Training and test target instances are disjoint; scenes overlap between the splits. Seen and unseen are defined by the designated target's category.</p>
+        <div class="release-panel" id="release"><div><p class="release-label">Release in preparation</p><h3>Code and dataset</h3><p>The code and ImplicitGrasp-6D dataset are being prepared for public release. Access links and usage instructions will be added here when available.</p></div><a class="button" href="https://github.com/zjj7715/GraspReasoner" target="_blank" rel="noopener">GitHub updates</a></div>
+      </div>
+    </section>
+
+    <section class="container section citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading"><div><p class="section-kicker">Reference this work</p><h2 id="citation-title">Citation</h2></div><button class="button" id="copy-citation" type="button">Copy BibTeX</button></div>
+      <pre><code id="bibtex">@inproceedings{zheng2027graspreasoner,
+  title = {GraspReasoner: Reinforcing Intent-to-Target Reasoning for
+           6-DoF Grasping under Implicit Instructions},
+  author = {Zheng, Junjie and Pan, Tiancheng and Xu, Junnan and
+            Lin, Yixuan and Yang, Shengjie and Li, Yan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  note = {Accepted paper},
+  url = {https://zjj7715.github.io/GraspReasoner/}
+}</code></pre>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><p>GraspReasoner <span aria-hidden="true">·</span> AAAI 2027</p><p>Paper: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> <span aria-hidden="true">·</span> Contact: <a href="mailto:liyan19@zjut.edu.cn">liyan19@zjut.edu.cn</a></p></div></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-caption"><button type="button" id="close-figure" class="dialog-close">Close</button><img id="dialog-image" alt=""><p id="figure-dialog-caption"></p></dialog>
+</body>
+</html>
